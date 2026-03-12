@@ -5,8 +5,8 @@ from gs import GS
 from drone import Drone
 from user import User
 
-IOD_Devices = 100
-iterations = 200
+IOD_Devices = 50
+iterations = 20
 total_time = 0
 
 for _ in range(iterations):

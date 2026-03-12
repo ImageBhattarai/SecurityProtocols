@@ -6,12 +6,10 @@ from alice import Alice
 from bob import Bob
 from crypto_utils import derive_session_key
 
-# ---------------- CONFIG ---------------- #
 device_pairs = 50    
-iterations   = 200   
+iterations   = 25   
 n_bits       = 64  
 m_bits       = 128 
-# ---------------------------------------- #
 
 total_time = 0.0
 

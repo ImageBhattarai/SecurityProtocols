@@ -2,13 +2,13 @@
 % CPU time vs Number of Executions
 % ----------------------------------
 
-x = 50:50:250;
+x = 5:5:25;
 
-SAAF       = [243.06  413.99  625.71  818.05  1079.87];
+SAAF       = [21  45  67  84  125];
 
-LSKE      = [61.09  79.9  115.03  143.9  188.5];
+LSKE      = [3.6  8.86  11.9  17  20.52];
 
-SKAFS         = [185  382  540.66  730.87  934.91];
+SKAFS         = [19.8  39.5  58.2  78.83  119.7];
 
 %x_SAAF = x(1:length(SAAF));
 
@@ -28,14 +28,14 @@ hold on;
 plot(x, LSKE, '-s', 'LineWidth', 4, 'MarkerSize', 32, 'Color', colors{2});
 plot(x, SKAFS, '-.d', 'LineWidth', 4, 'MarkerSize', 32, 'Color', colors{3});
 
-set(gca, 'XTick', 50: 50: 250, 'FontSize', 48);
-set(gca, 'YTick', 50: 250: 1100, 'FontSize', 48);
+set(gca, 'XTick', 5: 5: 25, 'FontSize', 48);
+set(gca, 'YTick', 0: 30: 120, 'FontSize', 48);
 
 xlabel('Number of Algorithm Executions', 'FontSize', 50);
 ylabel('Running Time (Milliseconds)', 'FontSize', 50);
 legend('SAAF-IoD', 'Ashraf et al.', 'SKAFS','FontSize', 52);
-xlim([50, 250]);
-ylim([0, 1100]);
+xlim([5, 25]);
+ylim([0, 120]);
 
 grid on;
 

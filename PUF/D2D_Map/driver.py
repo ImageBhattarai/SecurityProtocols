@@ -3,7 +3,7 @@ from drone import Dronej
 import time
 
 
-iterations = 50
+iterations = 20
 total_time = 0
 
 IOD_Devices = int(50)

@@ -3,7 +3,7 @@ from device import DeviceDn
 from gateway import GatewayGW
 import time
 
-iterations = 50
+iterations = 5
 total_time = 0
 IOD_devices = 50
 

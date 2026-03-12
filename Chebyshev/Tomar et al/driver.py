@@ -3,7 +3,7 @@ from fog_server import FogServerFS
 from vehicle import VehicleVi
 import time
 
-iterations = 50
+iterations = 25
 total_time = 0
 IOD_devices = 50
 

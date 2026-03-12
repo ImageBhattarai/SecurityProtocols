@@ -6,7 +6,7 @@ from iot_device import IoTDevice
 from gateway import Gateway
 
 IOT_DEVICES = 50
-iterations = 250
+iterations = 25
 total_time = 0.0
 
 for it in range(iterations):

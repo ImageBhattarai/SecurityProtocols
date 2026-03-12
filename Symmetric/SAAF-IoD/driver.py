@@ -6,7 +6,7 @@ import psutil
 
 
 IOD_Devices = 50
-iterations = 250
+iterations = 5
 total_time = 0
 
 

@@ -3,9 +3,9 @@ from cc import CC
 from gz import Gz
 import time
 
-iterations = 250
+iterations = 15
 total_time = 0
-IOD_devices = 100
+IOD_devices = 50
 
 
 for _ in range(iterations):

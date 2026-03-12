@@ -4,7 +4,7 @@ from drone import Drone
 import time
 
 
-iterations = 50
+iterations = 25
 total_time = 0
 IOD_devices = 50
 
