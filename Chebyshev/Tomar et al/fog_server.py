@@ -20,9 +20,7 @@ class FogServerFS:
         # received from CS after registration
         self.psd_j: bytes | None = None
 
-    # -------------------------
-    # Helpers (entity-local)
-    # -------------------------
+ 
     def _T(self, n: int, x: int, p: int) -> int:
         # same Chebyshev placeholder: T_n(x) = x^n mod p
         return pow(x % p, n, p)
@@ -48,9 +46,7 @@ class FogServerFS:
     def _T(self, n: int, x: int, p: int) -> int:
         return pow(x % p, n, p)
 
-    # -------------------------
-    # Protocol: Fog registration
-    # -------------------------
+
     def create_registration_request(self) -> dict:
         self._u = secrets.randbelow(self.p - 2) + 1  # 1..p-1
         self.Pk_j = self._T(self._u, self.x, self.p)
@@ -186,9 +182,7 @@ class FogServerFS:
         if Lj is None or Pk_i is None:
             raise RuntimeError("Missing Lj or Pk_i in fog login state")
 
-        # ------------------------
-        # compute SP_fs
-        # ------------------------
+
         exp = (beta + self._u) % (self.p - 1)
         SP_fs = self._T(exp, Lj_prime, self.p)
 

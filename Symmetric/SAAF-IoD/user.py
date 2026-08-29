@@ -69,7 +69,7 @@ class User:
 
     # Ensure the key is of the correct length by hashing
     def format_key_for_aes(self, raw_key):
-        hashed_key = hashlib.sha256(str(raw_key).encode()).digest()  # This will give a 256-bit (32 bytes) key
+        hashed_key = hashlib.sha256(str(raw_key).encode()).digest()  
         return hashed_key
 
     def encrypt(self, plain_text, raw_key):
@@ -188,10 +188,10 @@ class User:
         mixed_value = input_value ^ secret_token  # Mixing input with secret token using XOR
         
         # Check the magnitude of the secret_token to determine its likely format
-        if secret_token > MAX_50K:  # This is probably in the format of self.GSK or self.DSK (when converted to int)
-            x = mixed_value / MAX_256_BIT_INT  # Normalize mixed value to be between 0 and 1
+        if secret_token > MAX_50K:  
+            x = mixed_value / MAX_256_BIT_INT  
             x = 0.618
-        else:  # This is in the format of random.randint(1, 50000)
+        else: 
             x = mixed_value / MAX_50K
             x = 0.618
         

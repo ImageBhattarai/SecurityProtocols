@@ -33,7 +33,7 @@ set(gca, 'YTick', 0: 1500: 4500, 'FontSize', 48);
 
 xlabel('Number of Algorithm Executions', 'FontSize', 50);
 ylabel('Running Time (Milliseconds)', 'FontSize', 50);
-legend('polyBlock', 'Krishnasrija et al.', 'Tomar et al.','FontSize', 52);
+legend('polyBlock', 'Tran-TRUST', 'CPAB','FontSize', 52);
 xlim([5, 25]);
 ylim([0, 4500]);
 

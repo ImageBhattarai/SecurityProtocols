@@ -113,10 +113,10 @@ class Drone:
         mixed_value = input_value ^ secret_token  # Mixing input with secret token using XOR
         
         # Check the magnitude of the secret_token to determine its likely format
-        if secret_token > MAX_50K:  # This is probably in the format of self.GSK or self.DSK (when converted to int)
-            x = mixed_value / MAX_256_BIT_INT  # Normalize mixed value to be between 0 and 1
+        if secret_token > MAX_50K:  
+            x = mixed_value / MAX_256_BIT_INT  
             x = 0.618
-        else:  # This is in the format of random.randint(1, 50000)
+        else:  
             x = mixed_value / MAX_50K
             x = 0.618
         

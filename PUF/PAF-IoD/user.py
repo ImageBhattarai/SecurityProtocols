@@ -10,29 +10,26 @@ class User:
     def __init__(self):
         self.ID_U = ""
         self.PW_U = ""
-        self.RP = ""      # from Gen(Bio)
-        self.RA1 = ""     # random value used in AD1 xor
+        self.RP = ""      
+        self.RA1 = ""     
 
     def enroll_step1(self, id_u: str, pw_u: str, bio: str):
         self.ID_U = id_u
         self.PW_U = pw_u
 
-        # ---- (β, RP) = Gen(Bio) ----
         h = hashlib.sha256(bio.encode()).hexdigest()
         beta = h[:16]
         self.beta = beta      
         self.RP = h[16:]
 
-        # ---- P_l = {β, ID_U, PW_U} ----
         P_l = f"{beta}:{id_u}:{pw_u}".encode()
 
-        # ---- K1 = H(β || ID_U || PW_U) ----
         h2 = hashlib.sha256()
         h2.update(beta.encode())
         h2.update(id_u.encode())
         h2.update(pw_u.encode())
         K1_full = h2.digest()
-        self.K1 = K1_full[:16]          # CHANGED: store on self
+        self.K1 = K1_full[:16]          
 
         # ---- AD1 = (β XOR RA1) ----
         self.RA1 = secrets.token_bytes(len(beta))  # simulated random RA1
@@ -147,10 +144,8 @@ class User:
         K1_star_full = h2.digest()
         K1_star = K1_star_full[:16]
 
-        # ---------- Step 4: P_l* ----------
         P_l_star = f"{beta_star}:{self.ID_U}:{self.PW_U}".encode()
 
-        # ---------- Step 5: AD1* = β* XOR RA1 ----------
         AD1_star = bytes([beta_star_bytes[i] ^ self.RA1[i] for i in range(16)])
 
         # ---------- Step 6: D1* = β* XOR K1* ----------
@@ -166,12 +161,7 @@ class User:
             # local authentication failed
             raise ValueError("Local authentication failed (MC1 mismatch)")
 
-        # optional consistency check with P_l*
-        # if recovered != P_l_star:
-        #     raise ValueError("Local plaintext mismatch")
 
-        # ---------- Step 10: recover SID via D2, D1*, Q3* ----------
-        # Q3* must be identical to ENU-3's definition
         hq3 = hashlib.sha256()
         hq3.update(self.Qr)
         hq3.update(self.ID_U.encode())
@@ -186,7 +176,6 @@ class User:
         if SID_bytes_star != SID_bytes_expected:
             raise ValueError("SID reconstruction mismatch (remote auth failed)")
 
-        # ---------- Step 11–12: decrypt CT_r using Q2* = K1_star ----------
         aesgcm2 = AESGCM(K1_star)
         try:
             plain_P1 = aesgcm2.decrypt(self.IV2, self.CT_r, self.AD2)
@@ -204,8 +193,7 @@ class User:
         if Qr_from_P1 != self.Qr or SID_from_P1 != self.SID or GID_from_P1 != self.GID_GS:
             raise ValueError("P1 contents mismatch")
 
-        # ---------- Step 13–18: build MG1 ----------
-        # split Qr into Qr1, Qr2 (rest implicitly in MC_r)
+
         q_bytes = self.Qr
         Qr1 = q_bytes[:16]
         Qr2 = q_bytes[16:32]
@@ -241,7 +229,7 @@ class User:
         ct_p2 = aesgcm3.encrypt(IV3, P2, AD2_login)
 
         Q4 = ct_p2
-        Q5 = b""      # not used in our simulation
+        Q5 = b""      
         MC2 = b""     # tag is inside ct_p2; GS will just decrypt
 
         # store RA2, T1, K_e etc. for later Algorithm 4
@@ -276,7 +264,6 @@ class User:
         beta_n = h[:16]          # new stable key
         RP_n   = h[16:]          # new helper data
 
-        # store new credentials locally
         self.PW_U = new_pw
         self.RP   = RP_n
 
@@ -288,18 +275,14 @@ class User:
         K1_n_full = h2.digest()
         K1_n = K1_n_full[:16]    # 128-bit key
 
-        # --- AD₁ⁿ = (βⁿ ⊕ RA₁ⁿ) ---
         RA1_n = secrets.token_bytes(len(beta_n))
         beta_bytes = beta_n.encode()
         AD1_n = bytes(b ^ RA1_n[i] for i, b in enumerate(beta_bytes))
 
-        # --- IV₁ⁿ = invert(K₁ⁿ) bits ---
         IV1_n = bytes(~b & 0xFF for b in K1_n)
 
-        # --- P_lⁿ = {βⁿ, ID_U, PW_Uⁿ} ---
         P_l_n = f"{beta_n}:{self.ID_U}:{new_pw}".encode()
 
-        # --- CTᵣⁿ = E_{K₁ⁿ}((IV₁ⁿ, AD₁ⁿ), P_lⁿ) ---
         aesgcm = AESGCM(K1_n)
         CT_r_n = aesgcm.encrypt(IV1_n, P_l_n, AD1_n)
 

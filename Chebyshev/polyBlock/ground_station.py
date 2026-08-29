@@ -14,10 +14,7 @@ class SystemParams:
 
 
 class GroundStation:
-    """
-    Implements System Initialization from the paper (IV.C.1).
-    Gj selects T(n)(x), selects H, chooses private key PRG_j, and computes public PUG_j.
-    """
+
     def __init__(self, gs_id: str):
         self.gs_id = gs_id
 
@@ -45,9 +42,7 @@ class GroundStation:
             raise ValueError("k must be non-negative")
         return pow(x, k, p)
 
-    # ---------------------------
-    # Protocol step: System Initialization
-    # ---------------------------
+
     def system_initialization(self, *, p: int, x: int) -> None:
         if not (1 < x < p):
             raise ValueError("Require 1 < x < p")
@@ -68,14 +63,11 @@ class GroundStation:
         return bytes(x ^ y for x, y in zip(a, b))
 
     def _decode_int_bytes(self, raw: bytes) -> int:
-        """
-        Our Drone encoded r_next as ASCII digits (str(r_next).encode()).
-        After XOR-unmask, we rstrip null padding and parse int.
-        """
+
         s = raw.rstrip(b"\0").decode("utf-8")
         return int(s)
 
-    # Optional: getters (no secret leakage)
+    # Optional: getters
     def get_public_info(self) -> dict:
         if self.params is None or self.pug is None:
             raise RuntimeError("System not initialized")
@@ -85,7 +77,6 @@ class GroundStation:
             "PUG": self.pug,
         }
 
-    # Later phases will need PRG for computations, but keep it internal.
     def _get_private_prg(self) -> int:
         if self._prg is None:
             raise RuntimeError("System not initialized")

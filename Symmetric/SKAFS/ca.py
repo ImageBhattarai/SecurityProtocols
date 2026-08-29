@@ -13,7 +13,6 @@ class CA:
         self.ID_CA = self._id_to_128("CA")
 
 
-    # -------- helpers (kept inside the entity file) -------- #
     @staticmethod
     def _rand128() -> int:
         return secrets.randbits(128)
@@ -113,9 +112,7 @@ class CA:
 
     @classmethod
     def H(cls, *vals_128: int) -> int:
-        """
-        H(v1 || v2 || ... || vn) -> 128-bit output (SHA-256 truncated)
-        """
+
         data = b"".join(cls._int128_to_bytes(v) for v in vals_128)
         digest = hashlib.sha256(data).digest()
         return int.from_bytes(digest[:16], "big")

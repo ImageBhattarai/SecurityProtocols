@@ -59,7 +59,7 @@ class GS:
             "iv": IV_g,
             "ad": AD_g,
             "Kg": K_g,
-            "beta": beta,   # <- NEW: needed later for GS→Drone AEAD
+            "beta": beta,   
         }
 
 
@@ -71,8 +71,7 @@ class GS:
         # ---- select RA_r ----
         RA_r = secrets.token_bytes(16)
 
-        # ---- compute E1 = (ID_U ⊕ Q1 ⊕ RA_r) ----
-        # convert ID_U + Q1 into bytes and hash to equalize sizes
+
         h = hashlib.sha256()
         h.update(id_u.encode())
         h.update(Q1)
@@ -103,7 +102,7 @@ class GS:
         # ---- compose message to SD_i ----
         return {
             "Qr": Qr,
-            "MC_r": None,  # MC_r implicit in GCM tag (we can extract later if needed)
+            "MC_r": None,  
             "SID_k": SID_k,
             "GID_GS": self.GID_GS,
             "IV_g": IV_g,
@@ -148,9 +147,7 @@ class GS:
             # Any failure here = authentication tag mismatch
             raise ValueError("MG1 rejected: MC_r authentication failed")
 
-        # At this point, MG1 is fresh, SID is known, and MC_r is valid.
 
-        # 4) Build GS→Drone message using the enrolled β_k as key material
         beta_str = drone_rec["beta"]
         # Turn β_k into a 128-bit AES key (paper uses β_k directly as key)
         beta_key_full = hashlib.sha256(beta_str.encode()).digest()
@@ -161,8 +158,7 @@ class GS:
         RA3 = secrets.token_bytes(16)
         T2  = int(time.time())
 
-        # ---- Derive K2 (session key) from RA2, RA3, β_k, SID ----
-        # This *must* match the formula used on the drone side.
+ 
         hk = hashlib.sha256()
         hk.update(RA2)
         hk.update(RA3)

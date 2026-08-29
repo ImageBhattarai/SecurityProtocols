@@ -30,7 +30,6 @@ class Drone:
         self.D3: Optional[bytes] = None
         self.D4: Optional[bytes] = None
 
-    # ---------------- helpers (inside entity file) ----------------
     @staticmethod
     def _b64e(b: bytes) -> str:
         return base64.b64encode(b).decode()

@@ -23,9 +23,7 @@ class DeviceDn:
         self.PID: bytes | None = None
         self.PIN: bytes | None = None
 
-    # -----------------------
-    # Helpers (entity-local)
-    # -----------------------
+
     def set_params(self, *, p: int, delta_t: int = 60):
         self.p = p
         self.delta_t = delta_t
@@ -54,9 +52,7 @@ class DeviceDn:
         return hashlib.sha256(s.encode("utf-8")).digest()
 
     def _kdf64(self, shared_int: int) -> bytes:
-        """
-        Expand a shared int into 64 bytes so we can XOR with (v' || N).
-        """
+
         b = str(shared_int).encode("utf-8")
         return self._H_bytes(b + b"||0") + self._H_bytes(b + b"||1")
 
@@ -64,14 +60,9 @@ class DeviceDn:
         b = str(shared_int).encode("utf-8")
         return self._H_bytes(b + b"||k32")
 
-    # -----------------------
-    # Registration Step 1–2
-    # -----------------------
+
     def registration_step_1_2(self) -> dict:
-        """
-        Step 1: device has ID_n, PW_n; generates large random R and fresh request.
-        Step 2: PID = ID_n XOR R, PIN = PW_n XOR T1; send (PID,PIN,R,T1) securely.
-        """
+
         # Step 1: generate large random number R and timestamp T1
         self.R = secrets.token_bytes(32)  # "large random number R"
         t1_int = int(time.time())
@@ -93,13 +84,7 @@ class DeviceDn:
         }
     
     def registration_step_4(self, gw_msg: dict) -> None:
-        """
-        Step 4:
-        receive {CK, x, T_s(x), T2}
-        compute z = CK XOR H(PIN XOR PID) XOR PID
-        compute v = z XOR H(ID_n || PW_n)
-        store (v, x, T_s(x)) in persistent memory
-        """
+
         CK = gw_msg["CK"]
         x = gw_msg["x"]
         Tsx = gw_msg["Tsx"]
@@ -119,17 +104,7 @@ class DeviceDn:
 
 
     def mutual_auth_step_1_create_login(self) -> dict:
-        """
-        Mutual Auth Step 1 (Device side):
-        r >= 2
-        T_r(x)
-        K_rs = T_r(T_s(x))
-        z = v XOR H(ID_n || PW_n)
-        v' = H(z XOR T_s(x))
-        e = (v' || N) XOR K_rs
-        AID = ID_n XOR H(T1)
-        send {AID, e, T_r(x), T1}
-        """
+
         if self.v is None or self.x_persist is None or self.Tsx_persist is None:
             raise RuntimeError("Device not registered; missing (v, x, T_s(x))")
 
@@ -165,7 +140,6 @@ class DeviceDn:
         HT1 = self._H_bytes(self.T1)  # T1 already stored from Step 1–2 registration
         AID = self._xor(id32, HT1)
 
-        # store ephemeral values needed later (GW reply verification + SK)
         self._ma_r = r
         self._ma_Krs_int = Krs_int
         self._ma_N = N
@@ -174,15 +148,7 @@ class DeviceDn:
         return {"AID": AID, "e": e, "Trx": Trx, "T1": self.T1}
     
     def mutual_auth_step_4_process_gateway_reply(self, gw_resp: dict, *, delta_t: int = 60) -> bytes:
-        """
-        Step 4:
-        - verify (T3 - T2) <= ΔT
-        - compute N'' = H(N) and verify gateway using N'
-        - compute SK_t = H(K_rs || N)
 
-        gw_resp = { N_prime, T2 }
-        Returns SK_t (bytes, 32B) on success.
-        """
         if not hasattr(self, "_ma_N") or not hasattr(self, "_ma_Krs_int"):
             raise RuntimeError("Missing mutual-auth ephemeral state (run step 1 first)")
 
@@ -195,9 +161,7 @@ class DeviceDn:
         if (T3_int - T2_int) > delta_t:
             raise ValueError("timestamp expired (T3 - T2 > ΔT)")
 
-        # verify gateway:
-        # GW sent N' = H(N) XOR kdf32(k_rs)
-        # so device recovers H(N) by XORing again with same key
+
         HN_recovered = self._xor(N_prime, self._kdf32(self._ma_Krs_int))
         HN_local = self._H_bytes(self._ma_N)
 

@@ -96,10 +96,7 @@ class IoTDevice:
         self.Ci = self.C1
 
     def build_first_auth_message(self, r1: int) -> dict:
-        """
-        Implements the IoT-side computations in your screenshot and returns:
-          M1 || ID* || r2* || Ki* || r3*
-        """
+
         if None in (self.Tj, self.Kp, self.Ci, self.PF_CF0, self.PF_CF1):
             raise RuntimeError("Device not fully initialized (registration incomplete).")
 

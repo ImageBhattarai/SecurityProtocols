@@ -27,9 +27,6 @@ class Drone:
         # local secret used to simulate PUF hardware
         self._puf_secret = secrets.token_bytes(16)
 
-    # ---------------------------
-    # Helper functions (local)
-    # ---------------------------
 
     def _H(self, *parts: bytes) -> bytes:
         """One way hash H"""
@@ -43,10 +40,7 @@ class Drone:
         return pow(x, k, p)
 
     def _Fpuf(self, challenge: int) -> int:
-        """
-        Simulated PUF:
-        res_i = F_puf(che_i) = che_i + 1
-        """
+
         return challenge + 1
     
     def _xor(self, a: bytes, b: bytes) -> bytes:
@@ -56,9 +50,6 @@ class Drone:
         b = b.ljust(length, b'\0')
         return bytes(x ^ y for x, y in zip(a, b))
 
-        # ---------------------------
-    # Drone Registration
-    # ---------------------------
 
     def register(self):
 
@@ -150,19 +141,7 @@ class Drone:
         return request, r_next, PR_pol
     
     def process_auth_response(self, rep: dict, *, gk_id: str, r_next: int) -> int:
-        """
-        Implements step 21:
-        - compute H'_k1 and verify
-        - compute SK_i,k
 
-        Inputs:
-        rep: {"PID": bytes, "PU_k_pol": int, "H_k1": bytes}
-        gk_id: string label for G_k (must match what GS used)
-        r_next: r_i^(ts+1) that drone generated in create_auth_request()
-
-        Returns:
-        SK (int) on success; raises ValueError on verification failure.
-        """
         PID = rep["PID"]
         PU_k_pol = rep["PU_k_pol"]
         H_k1 = rep["H_k1"]

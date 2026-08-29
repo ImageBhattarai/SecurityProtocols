@@ -29,13 +29,13 @@ plot(x, LSKE, '-s', 'LineWidth', 4, 'MarkerSize', 32, 'Color', colors{2});
 plot(x, SKAFS, '-.d', 'LineWidth', 4, 'MarkerSize', 32, 'Color', colors{3});
 
 set(gca, 'XTick', 5: 5: 25, 'FontSize', 48);
-set(gca, 'YTick', 0: 30: 120, 'FontSize', 48);
+set(gca, 'YTick', 0: 25: 125, 'FontSize', 48);
 
 xlabel('Number of Algorithm Executions', 'FontSize', 50);
 ylabel('Running Time (Milliseconds)', 'FontSize', 50);
-legend('SAAF-IoD', 'Ashraf et al.', 'SKAFS','FontSize', 52);
+legend('SAAF-IoD', 'LARS', 'SKAFS','FontSize', 52);
 xlim([5, 25]);
-ylim([0, 120]);
+ylim([0, 125]);
 
 grid on;
 

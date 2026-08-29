@@ -5,17 +5,13 @@ import hashlib
 from dataclasses import dataclass
 
 def rand_nonzero(bits: int) -> int:
-    """Generate a random positive integer with up to `bits` bits, rejecting 0."""
     while True:
         x = secrets.randbits(bits)
         if x != 0:
             return x
 
 def derive_session_key(na: int, nb: int, m_bits: int = 128) -> int:
-    """
-    Paper: KS = (NA XOR NB) mod M, where M stores a 128-bit value to limit key size.
-    We'll implement M = 2^m_bits so mod limits the result to m_bits.
-    """
+
     M = 1 << m_bits
     ks = (na ^ nb) % M
     if ks == 0:

@@ -10,9 +10,7 @@ class RegistrationBundle:
     n2: int
 
 class ThirdPartyServer:
-    """
-    Paper Security Model: issues IDs + two large random numbers N1, N2. :contentReference[oaicite:5]{index=5}
-    """
+
     def register(self, id_alice: str, id_bob: str, n_bits: int = 64) -> RegistrationBundle:
         n1 = rand_nonzero(n_bits)
         n2 = rand_nonzero(n_bits)

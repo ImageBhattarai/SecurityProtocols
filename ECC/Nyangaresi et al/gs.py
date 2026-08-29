@@ -21,11 +21,9 @@ class GroundStation:
         self.T1: Optional[bytes] = None
         self.T2: Optional[bytes] = None
 
-        # smart-card style stored bundle (paper mentions later fields)
         self.PIDj: Optional[bytes] = None
         self.smart_card: dict = {}
 
-    # ----- helpers (inside entity file) -----
     @staticmethod
     def _b64e(b: bytes) -> str:
         return base64.b64encode(b).decode()
@@ -53,11 +51,7 @@ class GroundStation:
         return {"GIDj": self._b64e(self.GIDj)}
 
     def finish_registration(self, reg4: dict) -> bool:
-        """
-        Verify (paper logic similar to drone):
-          P*T2 == h(GIDj||T1)*PTU + T1
-        If ok, store T1,T2 and build PIDj (used later).
-        """
+
         T1 = self._b64d(reg4["T1"])
         T2 = self._b64d(reg4["T2"])
         PTU = base64.b64decode(self.pub.PTU_b64.encode())
@@ -184,11 +178,8 @@ class GroundStation:
         D3 = self._b64d(dreq["D3"])
         PTU = base64.b64decode(self.pub.PTU_b64.encode())
 
-        # ----- SIMULATION NOTE -----
-        # In the full protocol SD is recovered via smart card + PUF.
-        # For now we reconstruct IDi using stored lookup from TS phase if available.
+
         if not hasattr(self, "IDi_sim"):
-            # fallback: derive pseudo-IDi (for early-phase simulation only)
             IDi = self._h(PIDi)[:len(PIDi)]
         else:
             IDi = self.IDi_sim

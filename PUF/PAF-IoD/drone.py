@@ -22,7 +22,6 @@ class Drone:
         self.beta = beta_k                  # store β_k
         self.RP = h[16:]
 
-        # you can define SID however you want; this is canonical now:
         sid = hashlib.sha256(
             f"{self.ID_D}{beta_k}".encode()
         ).hexdigest()
@@ -45,18 +44,15 @@ class Drone:
         AD4  = MG2["AD4"]
         RA2  = MG2["RA2"]
         RA3  = MG2["RA3"]
-        GID_GS = MG2["GID_GS"]  # unused but kept for completeness
-
+        GID_GS = MG2["GID_GS"]  
         # 1) Timestamp check (<= 60s)
         T_now = int(time.time())
         if abs(T_now - T2) > 60:
             raise ValueError("MG2 rejected: timestamp expired")
 
-        # 2) Optional SID sanity check
         if hasattr(self, "SID") and self.SID is not None and SID != self.SID:
             raise ValueError("MG2 rejected: SID does not match enrolled SID")
 
-        # 3) Reconstruct β_k from enrollment (we stored it as self.beta)
         if not hasattr(self, "beta") or self.beta is None:
             raise ValueError("Drone missing beta_k from enrollment")
 

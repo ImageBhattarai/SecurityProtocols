@@ -21,14 +21,12 @@ class CloudServerCS:
         self.cs_id = cs_id
         self._s: int | None = None     # private key s
         self.params: PublicParams | None = None
-        self.global_ledger = {}  # ID_j -> {"psd_j": bytes, "Pk_j": int}
-        self.vehicle_ledger = {}  # ID_i -> {"psd_i":bytes, "Pk_i":int, "D_i":int, "S0":bytes}
+        self.global_ledger = {}  
+        self.vehicle_ledger = {}  
         self.fog_by_psd = {}      # psd_j.hex() -> {"ID_j": str, "Pk_j": int}
         self.vehicle_by_psd = {}  
 
-    # -------------------------
-    # Helpers (entity-local)
-    # -------------------------
+
     def _h(self, *parts: bytes) -> bytes:
         """Collision-resistant hash h(): {0,1}* -> {0,1}^l (use SHA-256)."""
         h = hashlib.sha256()
@@ -42,9 +40,6 @@ class CloudServerCS:
             raise ValueError("n must be positive (in Z*_p)")
         return pow(x % p, n, p)
 
-    # -------------------------
-    # Protocol: System Init
-    # -------------------------
     def system_init(self, *, p: int | None = None, x: int | None = None) -> PublicParams:
         # Step 1: choose large prime p and seed x
         if p is None:
@@ -158,10 +153,8 @@ class CloudServerCS:
         if abs(now - Ti) > delta_t:
             raise RuntimeError("Timestamp invalid at CS")
 
-        # compute Bbar_j = T_s(Bj)
         Bbar_j = self._T(s, Bj, p)
 
-        # recover psd_j = PD_j XOR Bbar_j (need bytes XOR bytes)
         psd_j = self._xor(PD_j, self._int32(Bbar_j))
 
         # lookup fog record by psd_j
@@ -276,7 +269,6 @@ class CloudServerCS:
             "T_cs": T_cs,
         }
 
-        # store session keys for later steps (optional)
         self._session_state = {"Sk_cs": Sk_cs, "Sk_cv": Sk_cv, "ID_i": ID_i, "ID_j": ID_j}
 
         return M3

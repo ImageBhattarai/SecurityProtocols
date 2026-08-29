@@ -32,7 +32,7 @@ set(gca, 'YTick', 7000: 20000: 87000,'FontSize', 44);
 xlabel('Number of Algorithm Executions', 'FontSize', 46);
 ylabel('Running Time (Milliseconds)', 'FontSize', 46);
 
-leg = legend('Khan et al.','D^{3}APTS','Nyangaresi et al.');
+leg = legend('Grid-ECC','D^{3}APTS','Nyan-ECC');
 %leg = legend('Nyangaresi et al.', 'DAPTS', 'Khan et al.');
 %leg = legend('liteA^{4}KAP', 'SLAP-IoD', 'GASE', 'D2D-MAP');
 

@@ -24,9 +24,7 @@ class VehicleVi:
         self.S0: bytes | None = None
         self.D_i: int | None = None
 
-    # -------------------------
-    # Helpers (entity-local)
-    # -------------------------
+
     def _T(self, n: int, x: int, p: int) -> int:
         return pow(x % p, n, p)
     
@@ -45,9 +43,7 @@ class VehicleVi:
         """Represent an int as 32 bytes via hashing its string form."""
         return self._h(str(n).encode("utf-8"))
 
-    # -------------------------
-    # Protocol: Vehicle registration
-    # -------------------------
+
     def create_registration_request(self) -> dict:
         self._t = secrets.randbelow(self.p - 2) + 1  # 1..p-1
         self.Pk_i = self._T(self._t, self.x, self.p)

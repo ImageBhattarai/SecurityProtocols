@@ -7,7 +7,6 @@ import time
 
 class GatewayGW:
     def __init__(self):
-        # store what we receive during registration (secure channel)
         self.registration_inbox: list[dict] = []
         self.p = int(
     "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F", 16
@@ -43,14 +42,7 @@ class GatewayGW:
         return self._H(b + b"||k32")
         
     def registration_step_3(self, ID_n: str, msg: dict) -> dict:
-        """
-        Step 3:
-        input from device: (PID, PIN, R, T1) over secure channel
-        generate s, x, compute T_s(x), generate z, z' = z XOR PID,
-        CK = H(PIN XOR PID) XOR z'
-        store (ID_n, s, x, T_s(x), z)
-        send {CK, x, T_s(x), T2} to device
-        """
+
         PID = msg["PID"]
         PIN = msg["PIN"]
 
@@ -77,16 +69,7 @@ class GatewayGW:
         return {"CK": ck, "x": x, "Tsx": Tsx, "T2": t2}
     
     def mutual_auth_step_2_3_process_login(self, ID_n: str, login_req: dict) -> dict:
-        """
-        Implements GW Step 2–3:
-        verify (T2 - T1) <= ΔT
-        k_rs = T_s(T_r(x))
-        recover (v' || N) = e XOR K_rs
-        compute v'' = H(z XOR T_s(x)) and verify v'' == v'
-        N' = H(N) XOR k_rs
-        SK_t = H(k_rs || N)
-        return {N', T2} and store SK_t
-        """
+
         if ID_n not in self.device_db:
             raise ValueError("Unknown device (not registered)")
 
@@ -132,7 +115,6 @@ class GatewayGW:
         # SK_t = H(k_rs || N)
         SK_t = self._H(str(k_rs_int).encode("utf-8") + b"||" + N)
 
-        # store session key (so GW can use it later for transitive auth)
         rec["SK_t"] = SK_t
 
         resp = {"N_prime": N_prime, "T2": T2}

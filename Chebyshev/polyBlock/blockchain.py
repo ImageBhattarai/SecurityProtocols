@@ -12,15 +12,9 @@ class LedgerRecord:
 
 
 class PrivateBlockchain:
-    """
-    Minimal private ledger to store {RIDi, PTi} as per paper IV.C.2 step (7).
-    We'll treat this as "smart contract" storage for lookups.
-    """
-    def __init__(self):
-        # key by RID for now (later we can also index by pseudonym if needed)
-        self._by_rid: Dict[str, LedgerRecord] = {}
 
-    # helper functions can live here (entity-local), but we don't need crypto in this file yet.
+    def __init__(self):
+        self._by_rid: Dict[str, LedgerRecord] = {}
 
     def put_registration(self, RID: str, PT: int) -> None:
         self._by_rid[RID] = LedgerRecord(RID=RID, PT=PT)

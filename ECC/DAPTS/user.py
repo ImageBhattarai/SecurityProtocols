@@ -52,10 +52,7 @@ class User:
 
     # -------- UR1 + UR2 --------
     def create_registration_request(self) -> UserInitMessage:
-        """
-        Computes PIDUi = h(IDUi || a1)
-        Returns ⟨PIDUi, PUUi⟩
-        """
+
         self.PIDUi = self._h(self.IDUi + self.a1)
 
         return UserInitMessage(
